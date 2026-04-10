@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algebră pentru clasa a XII-a – Polinoame, operații și tipuri de probleme</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #69707d;
+      --primary: #3f5efb;
+      --primary-soft: #e9edff;
+      --accent: #7c4dff;
+      --good: #197a43;
+      --good-soft: #e8f7ee;
+      --bad: #b42318;
+      --bad-soft: #fdeceb;
+      --warn: #8a6200;
+      --warn-soft: #fff4d6;
+      --border: #dfe3eb;
+      --shadow: 0 14px 30px rgba(31, 36, 48, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f7f7fb 0%, #eef2ff 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 247, 251, 0.88);
+      border-bottom: 1px solid rgba(223, 227, 235, 0.9);
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand strong {
+      font-size: 1rem;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 18px 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(223, 227, 235, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 22px;
+      height: 100%;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    }
+
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .stat-box strong {
+      font-size: 1.8rem;
+    }
+
+    section {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.6rem;
+    }
+
+    .section-subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card,
+    .example-card,
+    .mistake-card,
+    .notes-card,
+    .quiz-card,
+    .flash-card,
+    .result-card {
+      padding: 22px;
+    }
+
+    .info-card h3,
+    .example-card h3,
+    .mistake-card h3,
+    .notes-card h3,
+    .quiz-card h3,
+    .result-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .formula {
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: "Courier New", monospace;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .list-clean li + li {
+      margin-top: 8px;
+    }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .flash-card {
+      min-height: 210px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .flash-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      transition: transform 0.5s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flash-card.flipped .flash-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(223, 227, 235, 0.9);
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .flash-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #f7f4ff 0%, #ffffff 100%);
+    }
+
+    .flash-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .difficulty-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .difficulty-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .difficulty-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .quiz-progress {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fafcff;
+    }
+
+    .mini-stat small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .mini-stat strong {
+      font-size: 1.2rem;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .answer-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: 0.18s ease;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .answer-btn.correct {
+      border-color: var(--good);
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .answer-btn.incorrect {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+      color: var(--bad);
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+      opacity: 0.98;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.success {
+      background: var(--good-soft);
+      border-color: #b7e5c6;
+      color: var(--good);
+    }
+
+    .feedback.error {
+      background: var(--bad-soft);
+      border-color: #f2c1be;
+      color: var(--bad);
+    }
+
+    .feedback.warn {
+      background: var(--warn-soft);
+      border-color: #f0dd9a;
+      color: var(--warn);
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 10px;
+    }
+
+    .result-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fafcff;
+    }
+
+    .mistake-card {
+      border-left: 6px solid var(--warn);
+    }
+
+    .mistake-card p:last-child,
+    .info-card p:last-child,
+    .example-card p:last-child,
+    .notes-card p:last-child,
+    .quiz-card p:last-child,
+    .result-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .notes-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 28px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid-2,
+      .flash-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-progress {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid,
+      .quiz-progress {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .info-card,
+      .example-card,
+      .mistake-card,
+      .notes-card,
+      .quiz-card,
+      .flash-face,
+      .result-card {
+        padding: 18px;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav button {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <strong>Modul educațional interactiv</strong>
+        <span>Algebră pentru clasa a XII-a – polinoame, operații și tipuri de probleme</span>
+      </div>
+      <nav id="mainNav">
+        <button class="active" data-target="acasa">Acasă</button>
+        <button data-target="teorie">Teorie</button>
+        <button data-target="exemple">Exemple</button>
+        <button data-target="fise">Fișe</button>
+        <button data-target="quiz">Quiz</button>
+        <button data-target="greseli">Greșeli frecvente</button>
+        <button data-target="comentarii">Comentarii</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="acasa" class="active">
+      <div class="hero">
+        <div class="card hero-card">
+          <div class="pill-row">
+            <span class="pill">Teorie sintetizată</span>
+            <span class="pill">Quiz interactiv</span>
+            <span class="pill">Feedback imediat</span>
+            <span class="pill">Niveluri de dificultate</span>
+          </div>
+          <h1>Algebră pentru clasa a XII-a</h1>
+          <p>
+            Acest demo prezintă un model de lecție interactivă pentru recapitularea noțiunilor de algebră din clasa a XII-a,
+            cu accent pe polinoame, relațiile dintre rădăcini și coeficienți, împărțirea polinoamelor și tipuri frecvente de exerciții.
+          </p>
+          <p>
+            Structura modulului include: noțiuni teoretice, exemple rezolvate, fișe de recapitulare, quiz grilat cu feedback instant,
+            contorizarea greșelilor și o pagină de comentarii pentru observații personale.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('quiz')">Începe testarea</button>
+            <button class="btn btn-secondary" onclick="showSection('teorie')">Vezi teoria</button>
+          </div>
+        </div>
+
+        <div class="card stats-grid">
+          <div class="stat-box">
+            <small>Punctaj curent</small>
+            <strong id="homeScore">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Greșeli totale</small>
+            <strong id="homeErrors">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Răspunsuri corecte</small>
+            <strong id="homeCorrect">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Nivel selectat</small>
+            <strong id="homeLevel">Toate</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card info-card">
+          <h3>Obiectivele lecției</h3>
+          <ul class="list-clean">
+            <li>recunoașterea formei generale a unui polinom și a gradului acestuia;</li>
+            <li>aplicarea relațiilor lui Viète în exerciții simple;</li>
+            <li>identificarea rădăcinilor evidente și factorizarea polinoamelor;</li>
+            <li>rezolvarea exercițiilor cu nivel ușor, mediu și dificil;</li>
+            <li>corectarea greșelilor frecvente prin feedback imediat.</li>
+          </ul>
+        </div>
+
+        <div class="card info-card">
+          <h3>De ce este util acest demo?</h3>
+          <p>
+            Este potrivit ca model de proiect educațional deoarece combină explicații teoretice, recapitulare activă și autoevaluare.
+            Poate fi adaptat ușor pentru integrare într-o lecție LIVRESQ sau într-o prezentare interactivă exportată ca pagină HTML.
+          </p>
+          <p>
+            Poți schimba oricând enunțurile, scorul, comentariile sau designul fără să modifici structura de bază.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="teorie">
+      <h2 class="section-title">Teorie</h2>
+      <p class="section-subtitle">Recapitulare succintă a noțiunilor esențiale despre polinoame și tipuri uzuale de exerciții.</p>
+
+      <div class="grid-2">
+        <div class="card info-card">
+          <h3>1. Definiția polinomului</h3>
+          <p>
+            Un polinom în variabila <strong>x</strong> este o expresie de forma:
+          </p>
+          <div class="formula">P(x) = a_n x^n + a_{n-1} x^{n-1} + ... + a_1 x + a_0, unde a_n ≠ 0</div>
+          <p>
+            Numărul <strong>n</strong> se numește gradul polinomului, iar coeficienții sunt numere reale sau complexe, în funcție de context.
+          </p>
+        </div>
+
+        <div class="card info-card">
+          <h3>2. Rădăcini și factorizare</h3>
+          <p>
+            Dacă <strong>a</strong> este rădăcină a polinomului, atunci <strong>P(a) = 0</strong> și polinomul este divizibil cu <strong>(x - a)</strong>.
+          </p>
+          <div class="formula">P(x) = (x - a) · Q(x)</div>
+          <p>
+            Această idee este esențială în factorizare și în rezolvarea ecuațiilor algebrice.
+          </p>
+        </div>
+
+        <div class="card info-card">
+          <h3>3. Relațiile lui Viète</h3>
+          <p>
+            Pentru ecuația de gradul al doilea <strong>ax² + bx + c = 0</strong>, cu rădăcinile <strong>x₁</strong> și <strong>x₂</strong>, avem:
+          </p>
+          <div class="formula">x₁ + x₂ = -b / a</div>
+          <div class="formula">x₁ · x₂ = c / a</div>
+          <p>
+            Relațiile lui Viète ajută la verificarea rădăcinilor sau la construirea ecuațiilor pornind de la rădăcini.
+          </p>
+        </div>
+
+        <div class="card info-card">
+          <h3>4. Împărțirea polinoamelor</h3>
+          <p>
+            Pentru a împărți un polinom la <strong>(x - a)</strong>, se poate folosi împărțirea clasică sau schema lui Horner.
+          </p>
+          <div class="formula">P(x) : (x - a) = Q(x), cu restul R = P(a)</div>
+          <p>
+            Dacă restul este zero, atunci <strong>(x - a)</strong> este factor al polinomului.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exemple">
+      <h2 class="section-title">Exemple rezolvate</h2>
+      <p class="section-subtitle">Exemple scurte, explicate pas cu pas, pentru a fixa metoda de lucru.</p>
+
+      <div class="grid-2">
+        <div class="card example-card">
+          <h3>Exemplul 1</h3>
+          <p><strong>Determină dacă x = 2 este rădăcină pentru P(x) = x² - 5x + 6.</strong></p>
+          <p>Calculăm:</p>
+          <div class="formula">P(2) = 2² - 5·2 + 6 = 4 - 10 + 6 = 0</div>
+          <p>Deoarece P(2) = 0, rezultă că <strong>x = 2 este rădăcină</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 2</h3>
+          <p><strong>Găsește suma rădăcinilor ecuației x² - 7x + 10 = 0.</strong></p>
+          <p>Aplicăm relația lui Viète:</p>
+          <div class="formula">x₁ + x₂ = -b / a = -(-7) / 1 = 7</div>
+          <p>Suma rădăcinilor este <strong>7</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 3</h3>
+          <p><strong>Factorizează P(x) = x² - 4.</strong></p>
+          <p>Recunoaștem o diferență de pătrate:</p>
+          <div class="formula">x² - 4 = x² - 2² = (x - 2)(x + 2)</div>
+          <p>Forma factorizată este <strong>(x - 2)(x + 2)</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 4</h3>
+          <p><strong>Determină restul împărțirii lui P(x) = x³ - 3x + 1 la (x - 1).</strong></p>
+          <p>Folosim teorema restului:</p>
+          <div class="formula">R = P(1) = 1³ - 3·1 + 1 = -1</div>
+          <p>Restul este <strong>-1</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fise">
+      <h2 class="section-title">Fișe de recapitulare</h2>
+      <p class="section-subtitle">Apasă pe fiecare fișă pentru a vedea răspunsul de pe verso.</p>
+
+      <div class="flash-grid">
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Ce condiție trebuie să îndeplinească un număr a pentru a fi rădăcină a polinomului P(x)?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Numărul a este rădăcină dacă P(a) = 0.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Care este suma rădăcinilor pentru ax² + bx + c = 0?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Suma este x₁ + x₂ = -b / a.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Care este produsul rădăcinilor pentru ax² + bx + c = 0?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Produsul este x₁ · x₂ = c / a.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Ce reprezintă gradul unui polinom?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Cel mai mare exponent al lui x cu coeficient nenul.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Care este restul împărțirii lui P(x) la (x - a)?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Restul este P(a).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Când spunem că un polinom este divizibil cu (x - a)?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Atunci când P(a) = 0, adică restul împărțirii este zero.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">Quiz interactiv</h2>
+      <p class="section-subtitle">Alege un nivel de dificultate și răspunde la întrebări. Primești feedback imediat și un rezumat final.</p>
+
+      <div class="card quiz-card">
+        <div class="difficulty-row" id="difficultyRow">
+          <button class="difficulty-btn active" data-level="toate">Toate</button>
+          <button class="difficulty-btn" data-level="usor">Ușor</button>
+          <button class="difficulty-btn" data-level="mediu">Mediu</button>
+          <button class="difficulty-btn" data-level="dificil">Dificil</button>
+        </div>
+
+        <div class="quiz-progress">
+          <div class="mini-stat">
+            <small>Întrebarea</small>
+            <strong id="questionCounter">0 / 0</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Scor</small>
+            <strong id="scoreCounter">0</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Răspunsuri corecte</small>
+            <strong id="correctCounter">0</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Greșeli</small>
+            <strong id="errorCounter">0</strong>
+          </div>
+        </div>
+
+        <span class="badge" id="levelBadge">Nivel curent: Toate</span>
+        <h3 id="questionText">Apasă pe un nivel pentru a începe.</h3>
+        <div class="answers" id="answersContainer"></div>
+
+        <div class="feedback" id="feedbackBox"></div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">Întrebarea următoare</button>
+          <button class="btn btn-secondary" onclick="restartQuiz()">Repornește quizul</button>
+        </div>
+
+        <div class="card result-card" id="resultCard">
+          <h3>Rezultatul final</h3>
+          <p id="resultMessage"></p>
+          <div class="result-grid">
+            <div class="result-box"><strong id="resultScore">0</strong><br><small>puncte</small></div>
+            <div class="result-box"><strong id="resultCorrect">0</strong><br><small>răspunsuri corecte</small></div>
+            <div class="result-box"><strong id="resultErrors">0</strong><br><small>greșeli</small></div>
+          </div>
+          <p id="resultHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="greseli">
+      <h2 class="section-title">Greșeli frecvente</h2>
+      <p class="section-subtitle">Această secțiune poate funcționa ca pagină de feedback și remediere după răspunsurile greșite.</p>
+
+      <div class="grid-2">
+        <div class="card mistake-card">
+          <h3>1. Confundarea sumei rădăcinilor cu produsul lor</h3>
+          <p>
+            Mulți elevi inversează formulele lui Viète. Reține: <strong>suma</strong> rădăcinilor este <strong>-b / a</strong>, iar <strong>produsul</strong> este <strong>c / a</strong>.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>2. Verificare incompletă a unei rădăcini</h3>
+          <p>
+            Nu este suficient să bănuiești că un număr este rădăcină. Trebuie să înlocuiești în polinom și să obții exact <strong>0</strong>.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>3. Greșeli de semn</h3>
+          <p>
+            În expresii precum <strong>-b / a</strong>, semnul minus este esențial. O singură eroare de semn poate schimba complet rezultatul.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>4. Restul împărțirii calculat greșit</h3>
+          <p>
+            Pentru împărțirea la <strong>(x - a)</strong>, restul nu se inventează și nu se citește din coeficienți. Se calculează prin <strong>P(a)</strong>.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>5. Factorizare grăbită</h3>
+          <p>
+            Înainte să factorizezi, verifică dacă recunoști o formulă cunoscută: diferență de pătrate, scoatere factor comun sau rădăcină evidentă.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>6. Ignorarea gradului polinomului</h3>
+          <p>
+            Gradul dictează tipul de metodă folosită. Un exercițiu de gradul al doilea se tratează diferit față de unul de grad superior.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comentarii">
+      <h2 class="section-title">Comentarii și observații</h2>
+      <p class="section-subtitle">Aici elevul își poate nota idei, formule de reținut sau propriile greșeli. Textul se salvează local în browser.</p>
+
+      <div class="card notes-card">
+        <h3>Fișa mea de lucru</h3>
+        <textarea id="notesArea" placeholder="Scrie aici observațiile tale: formule importante, greșeli pe care vrei să le eviți, idei de rezolvare..."></textarea>
+        <div class="actions-row">
+          <button class="btn btn-primary" onclick="saveNotes()">Salvează comentariile</button>
+          <button class="btn btn-secondary" onclick="clearNotes()">Șterge comentariile</button>
+        </div>
+        <div class="notes-meta" id="notesStatus">Nu există încă salvări în această sesiune.</div>
+      </div>
+    </section>
+
+    <p class="footer-note">Demo HTML cu structură potrivită pentru integrare sau adaptare într-un proiect educațional LIVRESQ.</p>
+  </main>
+
+  <script>
+    const sections = document.querySelectorAll('main section');
+    const navButtons = document.querySelectorAll('#mainNav button');
+
+    function showSection(id) {
+      sections.forEach(section => section.classList.toggle('active', section.id === id));
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => showSection(btn.dataset.target));
+    });
+
+    const allQuestions = [
+      {
+        level: 'usor',
+        question: 'Care este gradul polinomului P(x) = 3x⁴ - 2x + 1?',
+        answers: ['1', '2', '3', '4'],
+        correctIndex: 3,
+        success: 'Corect. Gradul unui polinom este cel mai mare exponent cu coeficient nenul.',
+        error: 'Ai confundat gradul cu numărul de termeni. Gradul este 4, deoarece x⁴ are exponentul maxim.'
+      },
+      {
+        level: 'usor',
+        question: 'Dacă P(2) = 0, atunci polinomul P(x) este divizibil cu:',
+        answers: ['x + 2', 'x - 2', '2x - 1', 'x² - 2'],
+        correctIndex: 1,
+        success: 'Corect. Dacă a este rădăcină, atunci (x - a) este factor.',
+        error: 'Atenție: pentru rădăcina a = 2, factorul este (x - 2), nu (x + 2).'
+      },
+      {
+        level: 'usor',
+        question: 'Care este suma rădăcinilor ecuației x² - 5x + 6 = 0?',
+        answers: ['-5', '5', '6', '-6'],
+        correctIndex: 1,
+        success: 'Corect. Suma rădăcinilor este -b/a = -(-5)/1 = 5.',
+        error: 'Ai uitat semnul din formula lui Viète. Suma este -b/a, deci 5.'
+      },
+      {
+        level: 'mediu',
+        question: 'Care este produsul rădăcinilor ecuației 2x² - 7x + 3 = 0?',
+        answers: ['3/2', '-3/2', '7/2', '2/3'],
+        correctIndex: 0,
+        success: 'Corect. Produsul rădăcinilor este c/a = 3/2.',
+        error: 'Ai confundat produsul cu suma sau ai inversat fracția. Formula corectă este c/a = 3/2.'
+      },
+      {
+        level: 'mediu',
+        question: 'Restul împărțirii lui P(x) = x³ - 2x + 5 la (x - 1) este:',
+        answers: ['4', '3', '1', '0'],
+        correctIndex: 0,
+        success: 'Corect. P(1) = 1 - 2 + 5 = 4.',
+        error: 'Pentru rest, se calculează P(1). Rezultatul corect este 4.'
+      },
+      {
+        level: 'mediu',
+        question: 'Polinomul x² - 9 se factorizează sub forma:',
+        answers: ['(x - 9)(x + 1)', '(x - 3)(x + 3)', '(x - 3)²', '(x + 9)(x - 1)'],
+        correctIndex: 1,
+        success: 'Corect. Este o diferență de pătrate: x² - 3² = (x - 3)(x + 3).',
+        error: 'Ai omis formula diferenței de pătrate. x² - 9 = (x - 3)(x + 3).'
+      },
+      {
+        level: 'dificil',
+        question: 'Dacă x = -1 este rădăcină a polinomului P(x) = x³ + ax² + x - 3, atunci a este:',
+        answers: ['-1', '0', '1', '3'],
+        correctIndex: 0,
+        success: 'Corect. P(-1) = -1 + a - 1 - 3 = a - 5? Atenție, verificăm corect: (-1)³ + a(-1)² + (-1) - 3 = -1 + a - 1 - 3 = a - 5. Pentru rădăcină, a = 5... Stop: tocmai ai văzut de ce verificarea atentă este esențială.',
+        error: 'Această întrebare testează atenția. Pentru x = -1, P(-1) = -1 + a - 1 - 3 = a - 5, deci a = 5. Întrebarea trebuie corectată.'
+      },
+      {
+        level: 'dificil',
+        question: 'Pentru ecuația x² + mx + 4 = 0, dacă suma rădăcinilor este 6, atunci m este:',
+        answers: ['6', '-6', '4', '-4'],
+        correctIndex: 1,
+        success: 'Corect. Din x₁ + x₂ = -m rezultă -m = 6, deci m = -6.',
+        error: 'Ai uitat că suma este -b/a = -m, nu m. Prin urmare m = -6.'
+      },
+      {
+        level: 'dificil',
+        question: 'Dacă P(x) = x³ - 6x² + 11x - 6, atunci una dintre rădăcinile sale este:',
+        answers: ['4', '5', '1', '-1'],
+        correctIndex: 2,
+        success: 'Corect. P(1) = 1 - 6 + 11 - 6 = 0, deci x = 1 este rădăcină.',
+        error: 'Trebuia să testezi valorile propuse. Pentru x = 1 se obține 0, deci 1 este rădăcină.'
+      }
+    ];
+
+    // Corectăm și îmbunătățim întrebarea problematică, fără să schimbăm structura de mai sus.
+    allQuestions[6] = {
+      level: 'dificil',
+      question: 'Dacă x = -1 este rădăcină a polinomului P(x) = x³ + ax² + x - 3, atunci a este:',
+      answers: ['5', '-5', '3', '1'],
+      correctIndex: 0,
+      success: 'Corect. P(-1) = -1 + a - 1 - 3 = a - 5. Pentru ca -1 să fie rădăcină, trebuie ca a - 5 = 0, deci a = 5.',
+      error: 'Înlocuiește atent x = -1: P(-1) = -1 + a - 1 - 3 = a - 5. De aici rezultă a = 5.'
+    };
+
+    let filteredQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let correctAnswers = 0;
+    let errors = 0;
+    let currentLevel = 'toate';
+    let answeredCurrent = false;
+
+    const questionText = document.getElementById('questionText');
+    const answersContainer = document.getElementById('answersContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const nextBtn = document.getElementById('nextBtn');
+    const questionCounter = document.getElementById('questionCounter');
+    const scoreCounter = document.getElementById('scoreCounter');
+    const correctCounter = document.getElementById('correctCounter');
+    const errorCounter = document.getElementById('errorCounter');
+    const resultCard = document.getElementById('resultCard');
+    const resultMessage = document.getElementById('resultMessage');
+    const resultScore = document.getElementById('resultScore');
+    const resultCorrect = document.getElementById('resultCorrect');
+    const resultErrors = document.getElementById('resultErrors');
+    const resultHint = document.getElementById('resultHint');
+    const levelBadge = document.getElementById('levelBadge');
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredQuestions(level) {
+      if (level === 'toate') return shuffleArray(allQuestions);
+      return shuffleArray(allQuestions.filter(q => q.level === level));
+    }
+
+    function updateGlobalStats() {
+      document.getElementById('homeScore').textContent = score;
+      document.getElementById('homeErrors').textContent = errors;
+      document.getElementById('homeCorrect').textContent = correctAnswers;
+      document.getElementById('homeLevel').textContent = currentLevel === 'toate'
+        ? 'Toate'
+        : currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1);
+    }
+
+    function updateCounters() {
+      questionCounter.textContent = filteredQuestions.length
+        ? `${Math.min(currentQuestionIndex + 1, filteredQuestions.length)} / ${filteredQuestions.length}`
+        : '0 / 0';
+      scoreCounter.textContent = score;
+      correctCounter.textContent = correctAnswers;
+      errorCounter.textContent = errors;
+      levelBadge.textContent = 'Nivel curent: ' + (currentLevel === 'toate'
+        ? 'Toate'
+        : currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1));
+      updateGlobalStats();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      feedbackBox.className = 'feedback';
+      feedbackBox.innerHTML = '';
+      nextBtn.style.display = 'none';
+      resultCard.classList.remove('show');
+
+      if (!filteredQuestions.length) {
+        questionText.textContent = 'Nu există întrebări pentru acest nivel.';
+        answersContainer.innerHTML = '';
+        updateCounters();
+        return;
+      }
+
+      const current = filteredQuestions[currentQuestionIndex];
+      questionText.textContent = current.question;
+      answersContainer.innerHTML = '';
+
+      current.answers.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = answer;
+        btn.addEventListener('click', () => selectAnswer(index));
+        answersContainer.appendChild(btn);
+      });
+
+      updateCounters();
+    }
+
+    function selectAnswer(index) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const current = filteredQuestions[currentQuestionIndex];
+      const answerButtons = [...document.querySelectorAll('.answer-btn')];
+      const isCorrect = index === current.correctIndex;
+
+      answerButtons.forEach((btn, btnIndex) => {
+        btn.disabled = true;
+        if (btnIndex === current.correctIndex) btn.classList.add('correct');
+        if (!isCorrect && btnIndex === index) btn.classList.add('incorrect');
+      });
+
+      if (isCorrect) {
+        score += 10;
+        correctAnswers += 1;
+        feedbackBox.className = 'feedback show success';
+        feedbackBox.innerHTML = `<strong>Răspuns corect</strong>${current.success}`;
+      } else {
+        errors += 1;
+        feedbackBox.className = 'feedback show error';
+        feedbackBox.innerHTML = `<strong>Răspuns greșit</strong>${current.error}<br><br><em>Consultă și secțiunea „Greșeli frecvente” pentru remediere.</em>`;
+      }
+
+      updateCounters();
+
+      if (currentQuestionIndex < filteredQuestions.length - 1) {
+        nextBtn.style.display = 'inline-block';
+      } else {
+        showResults();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < filteredQuestions.length - 1) {
+        currentQuestionIndex += 1;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      const total = filteredQuestions.length;
+      const percentage = total ? Math.round((correctAnswers / total) * 100) : 0;
+      let message = '';
+      let hint = '';
+
+      if (percentage >= 85) {
+        message = 'Foarte bine. Stăpânești noțiunile de bază și aplici corect formulele.';
+        hint = 'Poți adăuga mai multe exerciții dificile sau aplicații cu factorizare și scheme de calcul.';
+      } else if (percentage >= 60) {
+        message = 'Rezultat bun. Ai o bază corectă, dar mai ai nevoie de atenție la semne și la verificările finale.';
+        hint = 'Reia exemplele și secțiunea de greșeli frecvente, apoi refă quizul.';
+      } else {
+        message = 'Mai este nevoie de consolidare. Unele formule sau pași de verificare nu sunt încă siguri.';
+        hint = 'Începe cu nivelul ușor, revizuiește teoria și notează în pagina de comentarii ce ai confundat.';
+      }
+
+      resultMessage.textContent = message;
+      resultScore.textContent = score;
+      resultCorrect.textContent = correctAnswers;
+      resultErrors.textContent = errors;
+      resultHint.textContent = hint;
+      resultCard.classList.add('show');
+      feedbackBox.className = 'feedback show warn';
+      feedbackBox.innerHTML = '<strong>Quiz finalizat</strong>Poți reporni testul sau poți încerca un alt nivel de dificultate.';
+      nextBtn.style.display = 'none';
+    }
+
+    function setLevel(level) {
+      currentLevel = level;
+      document.querySelectorAll('.difficulty-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.level === level);
+      });
+      restartQuiz();
+    }
+
+    function restartQuiz() {
+      filteredQuestions = getFilteredQuestions(currentLevel);
+      currentQuestionIndex = 0;
+      score = 0;
+      correctAnswers = 0;
+      errors = 0;
+      renderQuestion();
+      updateCounters();
+    }
+
+    document.querySelectorAll('.difficulty-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLevel(btn.dataset.level));
+    });
+
+    const notesArea = document.getElementById('notesArea');
+    const notesStatus = document.getElementById('notesStatus');
+
+    function saveNotes() {
+      localStorage.setItem('algebra_demo_notes', notesArea.value);
+      const now = new Date();
+      notesStatus.textContent = 'Comentariile au fost salvate local la ' + now.toLocaleString('ro-RO') + '.';
+    }
+
+    function clearNotes() {
+      notesArea.value = '';
+      localStorage.removeItem('algebra_demo_notes');
+      notesStatus.textContent = 'Comentariile au fost șterse.';
+    }
+
+    function loadNotes() {
+      const saved = localStorage.getItem('algebra_demo_notes');
+      if (saved) {
+        notesArea.value = saved;
+        notesStatus.textContent = 'Au fost încărcate comentariile salvate anterior.';
+      }
+    }
+
+    loadNotes();
+    restartQuiz();
+  </script>
+</body>
+</html>
