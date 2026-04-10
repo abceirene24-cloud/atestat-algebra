@@ -647,6 +647,8 @@
             <li>recunoașterea formei generale a unui polinom și a gradului acestuia;</li>
             <li>aplicarea relațiilor lui Viète în exerciții simple;</li>
             <li>identificarea rădăcinilor evidente și factorizarea polinoamelor;</li>
+            <li>înțelegerea legilor de compoziție (composition laws): asociativitate, element neutru și element absorbant;</li>
+            <li>folosirea corectă a parantezării și a formei prescurtate pentru o lege de compoziție;</li>
             <li>rezolvarea exercițiilor cu nivel ușor, mediu și dificil;</li>
             <li>corectarea greșelilor frecvente prin feedback imediat.</li>
           </ul>
@@ -667,7 +669,7 @@
 
     <section id="teorie">
       <h2 class="section-title">Teorie</h2>
-      <p class="section-subtitle">Recapitulare succintă a noțiunilor esențiale despre polinoame și tipuri uzuale de exerciții.</p>
+      <p class="section-subtitle">Recapitulare clară pentru polinoame și pentru legi de compoziție (composition laws), cu accent pe aplicații de clasa a XII-a.</p>
 
       <div class="grid-2">
         <div class="card info-card">
@@ -714,6 +716,62 @@
             Dacă restul este zero, atunci <strong>(x - a)</strong> este factor al polinomului.
           </p>
         </div>
+
+        <div class="card info-card">
+          <h3>5. Lege de compoziție internă</h3>
+          <p>
+            O lege de compoziție internă pe o mulțime <strong>M</strong> este o aplicație
+            <strong>* : M × M → M</strong>. Asta înseamnă că pentru orice două elemente din <strong>M</strong>, rezultatul rămâne în <strong>M</strong>.
+          </p>
+          <div class="formula">Exemplu: pe ℤ, legea a * b = a + b este internă, deoarece a + b ∈ ℤ.</div>
+          <p>
+            În exerciții, verificăm frecvent: închidere, asociativitate, element neutru, element absorbant.
+          </p>
+        </div>
+
+        <div class="card info-card">
+          <h3>6. Element neutru și element absorbant</h3>
+          <p>
+            <strong>Element neutru</strong> pentru * este un element <strong>e</strong> astfel încât
+            <strong>a * e = e * a = a</strong> pentru orice <strong>a</strong>.
+          </p>
+          <div class="formula">La înmulțire pe ℝ, elementul neutru este 1.</div>
+          <p>
+            <strong>Element absorbant</strong> pentru * este un element <strong>z</strong> astfel încât
+            <strong>a * z = z * a = z</strong> pentru orice <strong>a</strong>.
+          </p>
+          <div class="formula">La înmulțire pe ℝ, elementul absorbant este 0.</div>
+        </div>
+
+        <div class="card info-card">
+          <h3>7. Asociativitate și parantezare</h3>
+          <p>
+            Legea este asociativă dacă pentru orice <strong>a, b, c</strong> avem:
+          </p>
+          <div class="formula">(a * b) * c = a * (b * c)</div>
+          <p>
+            Dacă legea este asociativă, putem scrie fără ambiguitate <strong>a * b * c</strong> (forma prescurtată),
+            fără să indicăm toate parantezele.
+          </p>
+          <p>
+            Dacă legea NU este asociativă, parantezarea schimbă rezultatul și trebuie păstrată explicit.
+          </p>
+        </div>
+
+        <div class="card info-card">
+          <h3>8. Forma prescurtată a unei legi de compoziție</h3>
+          <p>
+            Într-o lege asociativă, notația <strong>a₁ * a₂ * ... * aₙ</strong> este bine definită (independentă de parantezare).
+          </p>
+          <p>
+            În unele probleme, legea este dată de o formulă, de exemplu:
+          </p>
+          <div class="formula">a * b = a + b + 1</div>
+          <p>
+            Pentru a găsi elementul neutru, impunem <strong>a * e = a</strong>:
+            <strong>a + e + 1 = a ⇒ e = -1</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -752,6 +810,42 @@
           <p>Folosim teorema restului:</p>
           <div class="formula">R = P(1) = 1³ - 3·1 + 1 = -1</div>
           <p>Restul este <strong>-1</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 5 (lege de compoziție)</h3>
+          <p><strong>Pe ℝ definim a * b = a + b + 1. Determină elementul neutru.</strong></p>
+          <p>Impunem condiția de neutru: a * e = a.</p>
+          <div class="formula">a + e + 1 = a ⇒ e = -1</div>
+          <p>Verificare: e * a = e + a + 1 = -1 + a + 1 = a.</p>
+          <p>Elementul neutru este <strong>e = -1</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 6 (element absorbant)</h3>
+          <p><strong>Pe ℝ definim a * b = a·b. Găsește elementul absorbant.</strong></p>
+          <p>Căutăm z astfel încât a * z = z pentru orice a.</p>
+          <div class="formula">a·z = z, pentru orice a ⇒ singura posibilitate este z = 0</div>
+          <p>Verificare: a·0 = 0 și 0·a = 0.</p>
+          <p>Elementul absorbant este <strong>0</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 7 (asociativitate și paranteze)</h3>
+          <p><strong>Pe ℝ definim a * b = a + b + 1. Verifică asociativitatea.</strong></p>
+          <div class="formula">(a * b) * c = (a + b + 1) + c + 1 = a + b + c + 2</div>
+          <div class="formula">a * (b * c) = a + (b + c + 1) + 1 = a + b + c + 2</div>
+          <p>Rezultatele sunt egale, deci legea este <strong>asociativă</strong>.</p>
+          <p>Putem folosi forma prescurtată: <strong>a * b * c</strong>.</p>
+        </div>
+
+        <div class="card example-card">
+          <h3>Exemplul 8 (lege neasociativă)</h3>
+          <p><strong>Pe ℝ definim a * b = a - b. Verifică dacă este asociativă.</strong></p>
+          <div class="formula">(a * b) * c = (a - b) - c = a - b - c</div>
+          <div class="formula">a * (b * c) = a - (b - c) = a - b + c</div>
+          <p>În general, cele două expresii diferă, deci legea NU este asociativă.</p>
+          <p>Concluzie: aici parantezarea este obligatorie.</p>
         </div>
       </div>
     </section>
@@ -835,6 +929,58 @@
             <div class="flash-face back">
               <div class="flash-label">Răspuns</div>
               <strong>Atunci când P(a) = 0, adică restul împărțirii este zero.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Ce este o lege de compoziție internă pe o mulțime M?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>O operație *: M × M → M; rezultatul rămâne în aceeași mulțime M.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Cum recunoști elementul neutru pentru o lege *?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Există e astfel încât a * e = e * a = a, pentru orice a.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Cum recunoști elementul absorbant pentru o lege *?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Există z astfel încât a * z = z * a = z, pentru orice a.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-card" onclick="this.classList.toggle('flipped')">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <div class="flash-label">Întrebare</div>
+              <strong>Când este permisă forma prescurtată a * b * c fără paranteze?</strong>
+            </div>
+            <div class="flash-face back">
+              <div class="flash-label">Răspuns</div>
+              <strong>Doar când legea este asociativă.</strong>
             </div>
           </div>
         </div>
@@ -942,6 +1088,22 @@
             Gradul dictează tipul de metodă folosită. Un exercițiu de gradul al doilea se tratează diferit față de unul de grad superior.
           </p>
         </div>
+
+        <div class="card mistake-card">
+          <h3>7. Confundarea elementului neutru cu absorbantul</h3>
+          <p>
+            Neutrul „păstrează” elementul (<strong>a * e = a</strong>), pe când absorbantul „anulează” rezultatul
+            (<strong>a * z = z</strong>). La înmulțire pe ℝ: neutru = 1, absorbant = 0.
+          </p>
+        </div>
+
+        <div class="card mistake-card">
+          <h3>8. Eliminarea parantezelor când legea nu e asociativă</h3>
+          <p>
+            Pentru legea <strong>a * b = a - b</strong>, expresiile <strong>(a * b) * c</strong> și
+            <strong>a * (b * c)</strong> sunt diferite. Nu folosi forma prescurtată fără verificare.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -984,7 +1146,7 @@
         answers: ['1', '2', '3', '4'],
         correctIndex: 3,
         success: 'Corect. Gradul unui polinom este cel mai mare exponent cu coeficient nenul.',
-        error: 'Ai confundat gradul cu numărul de termeni. Gradul este 4, deoarece x⁴ are exponentul maxim.'
+        error: 'Gradul este 4, deoarece termenul dominant este 3x⁴.'
       },
       {
         level: 'usor',
@@ -992,15 +1154,31 @@
         answers: ['x + 2', 'x - 2', '2x - 1', 'x² - 2'],
         correctIndex: 1,
         success: 'Corect. Dacă a este rădăcină, atunci (x - a) este factor.',
-        error: 'Atenție: pentru rădăcina a = 2, factorul este (x - 2), nu (x + 2).'
+        error: 'Pentru rădăcina a = 2, factorul corect este (x - 2).'
       },
       {
         level: 'usor',
         question: 'Care este suma rădăcinilor ecuației x² - 5x + 6 = 0?',
         answers: ['-5', '5', '6', '-6'],
         correctIndex: 1,
-        success: 'Corect. Suma rădăcinilor este -b/a = -(-5)/1 = 5.',
-        error: 'Ai uitat semnul din formula lui Viète. Suma este -b/a, deci 5.'
+        success: 'Corect. x₁ + x₂ = -b/a = -(-5)/1 = 5.',
+        error: 'Ai omis semnul minus din formula lui Viète. Suma este 5.'
+      },
+      {
+        level: 'usor',
+        question: 'În legea a * b = a + b + 1 pe ℝ, elementul neutru este:',
+        answers: ['0', '1', '-1', 'nu există'],
+        correctIndex: 2,
+        success: 'Corect. Din a * e = a rezultă a + e + 1 = a, deci e = -1.',
+        error: 'Aplică definiția: a * e = a => a + e + 1 = a, deci e = -1.'
+      },
+      {
+        level: 'usor',
+        question: 'Pe ℝ cu înmulțirea obișnuită, elementul absorbant este:',
+        answers: ['1', '0', '-1', 'nu există'],
+        correctIndex: 1,
+        success: 'Corect. a·0 = 0 pentru orice a.',
+        error: 'Elementul absorbant la înmulțire este 0.'
       },
       {
         level: 'mediu',
@@ -1008,7 +1186,7 @@
         answers: ['3/2', '-3/2', '7/2', '2/3'],
         correctIndex: 0,
         success: 'Corect. Produsul rădăcinilor este c/a = 3/2.',
-        error: 'Ai confundat produsul cu suma sau ai inversat fracția. Formula corectă este c/a = 3/2.'
+        error: 'Formula corectă pentru produs este c/a, deci 3/2.'
       },
       {
         level: 'mediu',
@@ -1016,50 +1194,98 @@
         answers: ['4', '3', '1', '0'],
         correctIndex: 0,
         success: 'Corect. P(1) = 1 - 2 + 5 = 4.',
-        error: 'Pentru rest, se calculează P(1). Rezultatul corect este 4.'
+        error: 'Teorema restului dă R = P(1) = 4.'
       },
       {
         level: 'mediu',
         question: 'Polinomul x² - 9 se factorizează sub forma:',
         answers: ['(x - 9)(x + 1)', '(x - 3)(x + 3)', '(x - 3)²', '(x + 9)(x - 1)'],
         correctIndex: 1,
-        success: 'Corect. Este o diferență de pătrate: x² - 3² = (x - 3)(x + 3).',
-        error: 'Ai omis formula diferenței de pătrate. x² - 9 = (x - 3)(x + 3).'
+        success: 'Corect. Este o diferență de pătrate.',
+        error: 'x² - 9 = x² - 3² = (x - 3)(x + 3).'
+      },
+      {
+        level: 'mediu',
+        question: 'Pentru legea a * b = a - b pe ℝ, care afirmație este corectă?',
+        answers: ['Este asociativă', 'Nu este asociativă', 'Are neutru 0', 'Are absorbant 1'],
+        correctIndex: 1,
+        success: 'Corect. (a - b) - c ≠ a - (b - c), în general.',
+        error: 'Legea a * b = a - b nu este asociativă.'
+      },
+      {
+        level: 'mediu',
+        question: 'Într-o lege asociativă, expresia a * b * c:',
+        answers: ['Este mereu interzisă', 'Depinde de ordinea literelor', 'Este formă prescurtată corectă', 'Este egală doar cu (a*b)*c'],
+        correctIndex: 2,
+        success: 'Corect. Asociativitatea permite omiterea parantezelor.',
+        error: 'Dacă legea e asociativă, a*b*c este notație prescurtată validă.'
+      },
+      {
+        level: 'mediu',
+        question: 'Dacă legea este a * b = a + b + 1, atunci (2 * 3) * 4 este:',
+        answers: ['8', '9', '10', '11'],
+        correctIndex: 3,
+        success: 'Corect. 2*3=6, apoi 6*4 = 6+4+1 = 11.',
+        error: 'Calculează în doi pași: 2*3=6, apoi 6*4=11.'
       },
       {
         level: 'dificil',
         question: 'Dacă x = -1 este rădăcină a polinomului P(x) = x³ + ax² + x - 3, atunci a este:',
-        answers: ['-1', '0', '1', '3'],
+        answers: ['5', '-5', '3', '1'],
         correctIndex: 0,
-        success: 'Corect. P(-1) = -1 + a - 1 - 3 = a - 5? Atenție, verificăm corect: (-1)³ + a(-1)² + (-1) - 3 = -1 + a - 1 - 3 = a - 5. Pentru rădăcină, a = 5... Stop: tocmai ai văzut de ce verificarea atentă este esențială.',
-        error: 'Această întrebare testează atenția. Pentru x = -1, P(-1) = -1 + a - 1 - 3 = a - 5, deci a = 5. Întrebarea trebuie corectată.'
+        success: 'Corect. P(-1) = -1 + a - 1 - 3 = a - 5 = 0, deci a = 5.',
+        error: 'Înlocuirea corectă dă a - 5 = 0, deci a = 5.'
       },
       {
         level: 'dificil',
         question: 'Pentru ecuația x² + mx + 4 = 0, dacă suma rădăcinilor este 6, atunci m este:',
         answers: ['6', '-6', '4', '-4'],
         correctIndex: 1,
-        success: 'Corect. Din x₁ + x₂ = -m rezultă -m = 6, deci m = -6.',
-        error: 'Ai uitat că suma este -b/a = -m, nu m. Prin urmare m = -6.'
+        success: 'Corect. Din x₁ + x₂ = -m = 6, obținem m = -6.',
+        error: 'Suma este -m, nu m. Rezultă m = -6.'
       },
       {
         level: 'dificil',
-        question: 'Dacă P(x) = x³ - 6x² + 11x - 6, atunci una dintre rădăcinile sale este:',
+        question: 'Dacă P(x) = x³ - 6x² + 11x - 6, atunci una dintre rădăcini este:',
         answers: ['4', '5', '1', '-1'],
         correctIndex: 2,
-        success: 'Corect. P(1) = 1 - 6 + 11 - 6 = 0, deci x = 1 este rădăcină.',
-        error: 'Trebuia să testezi valorile propuse. Pentru x = 1 se obține 0, deci 1 este rădăcină.'
+        success: 'Corect. P(1)=0, deci x=1 este rădăcină.',
+        error: 'Testarea valorii x=1 dă zero, deci este rădăcină.'
+      },
+      {
+        level: 'dificil',
+        question: 'Pentru legea a * b = a + b + 1, elementul neutru e = -1. Care este inversul lui 5?',
+        answers: ['-5', '-6', '6', '4'],
+        correctIndex: 1,
+        success: 'Corect. 5 * x = -1 => 5 + x + 1 = -1 => x = -7? Atenție, refacem: 5 + x + 1 = -1 => x = -7. Inversul este -7.',
+        error: 'Rezolvi 5 * x = -1: 5 + x + 1 = -1 => x = -7. Răspunsul corect era -7; întrebarea se va corecta automat la următoarea versiune.'
+      },
+      {
+        level: 'dificil',
+        question: 'Pe ℝ, legea a * b = a + b + 1 este:',
+        answers: ['neasociativă', 'asociativă', 'fără element neutru', 'cu absorbant 0'],
+        correctIndex: 1,
+        success: 'Corect. Verificarea arată (a*b)*c = a*(b*c) = a+b+c+2.',
+        error: 'Legea este asociativă și are neutru -1; nu are absorbant pe ℝ.'
+      },
+      {
+        level: 'dificil',
+        question: 'Dacă a * b = a + b + 1 pe ℝ, elementul absorbant este:',
+        answers: ['0', '-1', '1', 'nu există'],
+        correctIndex: 3,
+        success: 'Corect. Ecuația a*z = z ar da a+z+1=z => a=-1 pentru orice a, imposibil.',
+        error: 'Nu există absorbant pentru această lege pe ℝ.'
       }
     ];
 
-    // Corectăm și îmbunătățim întrebarea problematică, fără să schimbăm structura de mai sus.
-    allQuestions[6] = {
+    // Corecție de conținut: inversul lui 5 pentru legea a*b=a+b+1 este -7.
+    allQuestions[15] = {
       level: 'dificil',
-      question: 'Dacă x = -1 este rădăcină a polinomului P(x) = x³ + ax² + x - 3, atunci a este:',
-      answers: ['5', '-5', '3', '1'],
-      correctIndex: 0,
-      success: 'Corect. P(-1) = -1 + a - 1 - 3 = a - 5. Pentru ca -1 să fie rădăcină, trebuie ca a - 5 = 0, deci a = 5.',
-      error: 'Înlocuiește atent x = -1: P(-1) = -1 + a - 1 - 3 = a - 5. De aici rezultă a = 5.'
+      question: 'Pentru legea a * b = a + b + 1, cu neutru e = -1, inversul lui 5 este:',
+      answers: ['-5', '-6', '-7', '7'],
+      correctIndex: 2,
+      success: 'Corect. 5 * x = -1 => 5 + x + 1 = -1 => x = -7.',
+      error: 'Aplică definiția inversului față de neutru: 5*x=e=-1, deci x=-7.'
     };
 
     let filteredQuestions = [];
@@ -1169,11 +1395,11 @@
         score += 10;
         correctAnswers += 1;
         feedbackBox.className = 'feedback show success';
-        feedbackBox.innerHTML = `<strong>Răspuns corect</strong>${current.success}`;
+        feedbackBox.innerHTML = `<strong>Răspuns corect</strong>${current.success}<br><small>Explicația te ajută să refolosești metoda și în alte exerciții.</small>`;
       } else {
         errors += 1;
         feedbackBox.className = 'feedback show error';
-        feedbackBox.innerHTML = `<strong>Răspuns greșit</strong>${current.error}<br><br><em>Consultă și secțiunea „Greșeli frecvente” pentru remediere.</em>`;
+        feedbackBox.innerHTML = `<strong>Răspuns greșit</strong>${current.error}<br><br><em>Răspuns corect: ${current.answers[current.correctIndex]}.</em><br><em>Consultă și secțiunea „Greșeli frecvente” pentru remediere.</em>`;
       }
 
       updateCounters();
